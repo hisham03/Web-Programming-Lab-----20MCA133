@@ -1,0 +1,46 @@
+<html>
+
+<body>
+
+    <h2>Online Exam</h2>
+
+    <form id="examform">
+
+        <p>1. Which language runs in a web browser?</p>
+
+        <input type="radio" name="q1" value="javascript"> JavaScript<br>
+        <input type="radio" name="q1" value="python"> Python<br>
+
+        <p>2. What does HTML stand for?</p>
+
+        <input type="radio" name="q2" value="correct">
+        Hyper Text Markup Language<br>
+
+        <input type="radio" name="q2" value="wrong">
+        Home Tool Markup Language<br><br>
+
+        <button type="button" onclick="submitExam()">Submit</button>
+
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+
+        function submitExam() {
+            var correct = 0;
+
+            if (document.querySelector('input[name="q1"]:checked')?.value == "javascript")
+                correct++;
+
+            if (document.querySelector('input[name="q2"]:checked')?.value == "correct")
+                correct++;
+
+            document.getElementById("result").innerHTML = "Your Score: " + correct + "/2";
+        }
+
+    </script>
+
+</body>
+
+</html>

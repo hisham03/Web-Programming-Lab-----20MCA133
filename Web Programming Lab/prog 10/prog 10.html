@@ -1,0 +1,29 @@
+<html>
+
+<head>
+    <title>Change Image</title>
+</head>
+
+<body>
+
+    <h2 id="text">Image 1</h2>
+
+    <img id="img" src="image.jpg" width="300" height="250" onmouseover="myfunction()" onmouseout="myfunction2()">
+
+    <script>
+
+        function myfunction() {
+            document.getElementById("img").src = "image2.jpg";
+            document.getElementById("text").innerHTML = "Image 2";
+        }
+
+        function myfunction2() {
+            document.getElementById("img").src = "image3.jpg";
+            document.getElementById("text").innerHTML = "Image 3";
+        }
+
+    </script>
+
+</body>
+
+</html>

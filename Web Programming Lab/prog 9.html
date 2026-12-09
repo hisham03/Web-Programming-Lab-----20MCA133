@@ -1,0 +1,21 @@
+<html>
+
+<body>
+
+    <input type="text" id="color">
+    <button id="submit">Change</button>
+
+    <script>
+
+        document.getElementById("submit").addEventListener("click", function () {
+
+            var color = document.getElementById("color").value;
+            document.body.style.backgroundColor = color;
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<html>
+
+<head>
+    <title>Registration Form</title>
+
+    <script>
+        function validate() {
+            var f = document.forms["Regform"];
+
+            if (f.name.value.trim() == "") {
+                alert("Enter your name");
+                return false;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)) {
+                alert("Invalid email");
+                return false;
+            }
+
+            if (!/^[0-9]{10}$/.test(f.telephone.value)) {
+                alert("Phone number must contain 10 digits");
+                return false;
+            }
+
+            if (f.password.value.length < 6) {
+                alert("Password must contain at least 6 characters");
+                return false;
+            }
+
+            if (f.subject.selectedIndex == 0) {
+                alert("Select a course");
+                return false;
+            }
+
+            alert("Registration Successful");
+            return false;
+        }
+    </script>
+</head>
+
+<body style="text-align:center">
+
+    <h1>Registration Form</h1>
+
+    <form name="Regform" onsubmit="return validate()">
+
+        <p>Name: <input type="text" name="name"></p>
+
+        <p>Address: <input type="text" name="address"></p>
+
+        <p>Email: <input type="text" name="email"></p>
+
+        <p>Password: <input type="password" name="password"></p>
+
+        <p>Telephone: <input type="text" name="telephone"></p>
+
+        <p>
+            Course:
+            <select name="subject">
+                <option>--Select--</option>
+                <option>B.Tech</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>M.Tech</option>
+            </select>
+        </p>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+
+    </form>
+</body>
+
+</html>

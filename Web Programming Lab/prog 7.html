@@ -1,0 +1,81 @@
+<html>
+
+<head>
+    <title>Calendar</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        td,
+        th {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Calendar</h2>
+
+    <input type="number" id="year" placeholder="Year">
+    <input type="number" id="month" placeholder="Month (1-12)">
+
+    <button onclick="generate()">Generate</button>
+    <button onclick="location.reload()">Reset</button>
+
+    <div id="content"></div>
+
+    <script>
+        function generate() {
+            var y = Number(document.getElementById("year").value);
+            var m = Number(document.getElementById("month").value);
+
+            if (y < 100 || !Number.isInteger(y) ||
+                m < 1 || m > 12 || !Number.isInteger(m)) {
+                alert("Enter a valid year and month");
+                return;
+            }
+
+            var first = new Date(y, m - 1, 1).getDay();
+            var days = new Date(y, m, 0).getDate();
+
+            var s = "<h3>" + m + "/" + y + "</h3>";
+            s += "<table><tr><th>Sun</th><th>Mon</th>";
+            s += "<th>Tue</th><th>Wed</th><th>Thu</th>";
+            s += "<th>Fri</th><th>Sat</th></tr><tr>";
+
+            for (var i = 0; i < first; i++)
+                s += "<td></td>";
+
+            for (var d = 1; d <= days; d++) {
+                s += "<td>" + d + "</td>";
+
+                if ((d + first) % 7 == 0 && d < days)
+                    s += "</tr><tr>";
+            }
+
+            while ((days + first) % 7 != 0) {
+                s += "<td></td>";
+                days++;
+            }
+
+            s += "</tr></table>";
+
+            document.getElementById("content").innerHTML = s;
+        }
+    </script>
+
+</body>
+
+</html>
